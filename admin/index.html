@@ -100,6 +100,13 @@ main { max-width: 1180px; margin: 0 auto; padding: 26px 20px 140px; }
   .row2, .lst .it.kv { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 600px) {
+  header.top .in { gap: 8px; padding: 10px 14px; }
+  header.top h1 { font-size: 16px; }
+  header.top .btn.small { padding: 6px 11px; font-size: 12px; }
+  .panel { padding: 18px; }
+  .piece { padding: 14px; }
+}
 /* publish bar */
 .pub { position: fixed; left: 50%; bottom: 18px; translate: -50% 0; z-index: 20; background: var(--ink); color: #fff; border-radius: 99px; padding: 8px 8px 8px 22px; display: flex; align-items: center; gap: 12px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.5); max-width: calc(100% - 24px); }
 .pub .msg { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -275,7 +282,7 @@ function bi(label, obj, key, { area = false, ph = '' } = {}) {
   const mk = l => {
     const inp = el(area ? 'textarea' : 'input', { type: 'text', value: obj[key][l], placeholder: l === 'en' ? 'anglicky' : ph, oninput: e => { obj[key][l] = e.target.value; changed(); } });
     if (area) inp.value = obj[key][l];
-    return el('div', { class: 'in', 'data-l': l.toUpperCase() }, inp);
+    return el('div', { class: 'in', 'data-l': l === 'cs' ? 'CZ' : 'EN' }, inp);
   };
   return el('div', {}, label && el('span', { class: 'lbl' }, label), el('div', { class: 'bi' }, mk('cs'), mk('en')));
 }
@@ -525,7 +532,9 @@ $('#login form').addEventListener('submit', async e => {
 
 (async () => {
   // the vault is public; without the password it is just random bytes
-  try { VAULT = await (await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/admin/vault.json?${Date.now()}`, { cache: 'no-store' })).json(); } catch { VAULT = null; }
+  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const vaultUrl = local || !qs.get('branch') ? `vault.json?${Date.now()}` : `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/admin/vault.json?${Date.now()}`;
+  try { VAULT = await (await fetch(vaultUrl, { cache: 'no-store' })).json(); } catch { VAULT = null; }
   if (!VAULT || qs.has('setup')) return show('setup');
   const t = sessionStorage.getItem('kv-admin');
   if (t) return start(t);
