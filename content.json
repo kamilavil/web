@@ -1,0 +1,673 @@
+{
+  "collections": [
+    {
+      "id": "forbidden-fruits",
+      "title": "Forbidden Fruits",
+      "layout": "three",
+      "subtitle": {
+        "cs": "vázy, které nemusí ani připomínat sklo",
+        "en": "vases that may not even look like glass"
+      },
+      "paragraphs": [
+        {
+          "cs": "Forbidden Fruits je kolekce skleněných váz s výrazným barevným povrchem, který proměňuje jejich tradiční podobu.",
+          "en": "Forbidden Fruits is a collection of glass vases with a striking coloured surface that transforms their traditional look."
+        },
+        {
+          "cs": "Kamila Vil zde využívá vlastní materiál a postup výroby, které sama vyvinula, a dále zkoumá jejich možnosti. Vrstvením barev mění průhlednost skla a vytváří povrchy, na kterých se střídají matné a lesklé plochy.",
+          "en": "Kamila Vil uses her own material and production process, which she developed herself, and keeps exploring their possibilities. By layering colours she changes the transparency of the glass, creating surfaces where matte and glossy areas alternate."
+        },
+        {
+          "cs": "Vázy na první pohled nemusí ani připomínat sklo. Jejich plastický povrch vychází z inspirace strukturami ovoce a zeleniny. Povrch vybízí k doteku a bližšímu prozkoumávání, při kterém vynikají barevné přechody i proměnlivá struktura materiálu.",
+          "en": "At first glance the vases may not even resemble glass. Their sculptural surface is inspired by the textures of fruit and vegetables. It invites touch and closer inspection, revealing colour transitions and the shifting texture of the material."
+        }
+      ],
+      "badge": {
+        "cs": "",
+        "en": ""
+      },
+      "tech": [
+        {
+          "k": {
+            "cs": "Materiál",
+            "en": "Material"
+          },
+          "v": {
+            "cs": "sklo",
+            "en": "glass"
+          }
+        },
+        {
+          "k": {
+            "cs": "Technika",
+            "en": "Technique"
+          },
+          "v": {
+            "cs": "foukané sklo, airbrush, malba autorskou technikou",
+            "en": "blown glass, airbrush, painting in the author's own technique"
+          }
+        },
+        {
+          "k": {
+            "cs": "Rozměry",
+            "en": "Dimensions"
+          },
+          "v": {
+            "cs": "výška 23 cm, šířka 20 cm",
+            "en": "height 23 cm, width 20 cm"
+          }
+        },
+        {
+          "k": {
+            "cs": "Údržba",
+            "en": "Care"
+          },
+          "v": {
+            "cs": "Jako u běžné skleněné vázy. Neprůhledný povrch navíc pomáhá skrýt drobné nečistoty.",
+            "en": "Same as any glass vase. The opaque surface also helps hide small marks."
+          }
+        },
+        {
+          "k": {
+            "cs": "Originál",
+            "en": "Original"
+          },
+          "v": {
+            "cs": "Každá váza je originál s certifikátem pravosti podepsaným autorkou.",
+            "en": "Every vase is one of a kind, with a certificate of authenticity signed by the artist."
+          }
+        }
+      ],
+      "pieces": [
+        {
+          "img": "img/lici",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQAwCdASoNABQAPu1iqU2ppaQiMAgBMB2JYwAAW8O7Q323EutoAP70JdZP/+aAMwbCuUgn4/pzlUCE6ttbC+nZvetICJDn8jsN4Ol8pPJ7F00+ICs5laAxI5twAA==",
+          "alt": "Váza Liči",
+          "name": {
+            "cs": "Liči",
+            "en": "Lychee"
+          },
+          "status": "sale",
+          "price": "16 000 Kč",
+          "specs": [
+            {
+              "k": {
+                "cs": "Barva skla",
+                "en": "Glass"
+              },
+              "v": {
+                "cs": "růžová opakní",
+                "en": "opaque pink"
+              }
+            },
+            {
+              "k": {
+                "cs": "Přechod",
+                "en": "Gradient"
+              },
+              "v": {
+                "cs": "světle zelená",
+                "en": "light green"
+              }
+            },
+            {
+              "k": {
+                "cs": "Dekor",
+                "en": "Relief"
+              },
+              "v": {
+                "cs": "tečky / perličky v tónu skla",
+                "en": "dots / beads in the glass tone"
+              }
+            }
+          ],
+          "note": {
+            "cs": "",
+            "en": ""
+          },
+          "pos": "50% 50%"
+        },
+        {
+          "img": "img/kaktus",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoNABQAPu1iqU2ppaQiMAgBMB2JYwC7ACP7qHr6/HoBbWk9AAD+8tax4zxCX0nPv2nfMWQvBrGasY0xAttWkloHIlAqAsGyCy0xCf3+pPoqt2HQx550WDY1AAA=",
+          "alt": "Váza Kaktus",
+          "name": {
+            "cs": "Kaktus",
+            "en": "Cactus"
+          },
+          "status": "sale",
+          "price": "14 000 Kč",
+          "specs": [
+            {
+              "k": {
+                "cs": "Barva skla",
+                "en": "Glass"
+              },
+              "v": {
+                "cs": "zelená polopropustná",
+                "en": "translucent green"
+              }
+            },
+            {
+              "k": {
+                "cs": "Přechod",
+                "en": "Gradient"
+              },
+              "v": {
+                "cs": "fialková metalická",
+                "en": "metallic violet"
+              }
+            },
+            {
+              "k": {
+                "cs": "Dekor",
+                "en": "Relief"
+              },
+              "v": {
+                "cs": "trny zmenšující se ke dnu",
+                "en": "thorns shrinking towards the base"
+              }
+            }
+          ],
+          "note": {
+            "cs": "",
+            "en": ""
+          },
+          "pos": "50% 50%"
+        },
+        {
+          "img": "img/salak",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASoNABQAPu1iqU2ppaQiMAgBMB2JQBdgBDwu4gQ6s5g7RcTAAP7y3BtxFltamyzCnWePDsISBgpp92VKGxvjNZ+LLHewP3FdoO5zRu4sBmvTdQDUdFoCX0wpo0uAAA==",
+          "alt": "Váza Salak",
+          "name": {
+            "cs": "Salak",
+            "en": "Salak"
+          },
+          "status": "sale",
+          "price": "14 000 Kč",
+          "specs": [
+            {
+              "k": {
+                "cs": "Barva skla",
+                "en": "Glass"
+              },
+              "v": {
+                "cs": "hnědá opakní",
+                "en": "opaque brown"
+              }
+            },
+            {
+              "k": {
+                "cs": "Přechod",
+                "en": "Gradient"
+              },
+              "v": {
+                "cs": "smetanová",
+                "en": "cream"
+              }
+            },
+            {
+              "k": {
+                "cs": "Dekor",
+                "en": "Relief"
+              },
+              "v": {
+                "cs": "kapky / semínka",
+                "en": "drops / seeds"
+              }
+            }
+          ],
+          "note": {
+            "cs": "",
+            "en": ""
+          },
+          "pos": "50% 50%"
+        }
+      ]
+    },
+    {
+      "id": "spiky",
+      "title": "Spiky",
+      "layout": "three",
+      "subtitle": {
+        "cs": "téměř obranný charakter",
+        "en": "an almost defensive character"
+      },
+      "paragraphs": [
+        {
+          "cs": "Spiky je kolekce skleněných váz s výraznými výstupky připomínajícími trny, které postupně vyrůstají z jednoduchého základního tvaru.",
+          "en": "Spiky is a collection of glass vases with bold, thorn-like protrusions that gradually grow out of a simple basic form."
+        },
+        {
+          "cs": "Dodávají vázám plastický vzhled a téměř obranný charakter. Každý výstupek Kamila Vil ručně vytváří přímo na povrchu skla pomocí autorské techniky, kterou si sama vyvinula. Jejich tvar i umístění pečlivě volí tak, aby společně utvářely výslednou podobu objektu.",
+          "en": "They give the vases a sculptural look and an almost defensive character. Kamila Vil shapes every spike by hand directly on the glass surface using a technique she developed herself, carefully choosing their form and placement so that together they shape the final object."
+        },
+        {
+          "cs": "Výroba jedné vázy vyžaduje několik dní přesné a soustředěné práce.",
+          "en": "Making a single vase takes several days of precise, focused work."
+        }
+      ],
+      "badge": {
+        "cs": "Kolekce oceněná v soutěži Diploma Selection 2025",
+        "en": "Awarded at Diploma Selection 2025"
+      },
+      "tech": [
+        {
+          "k": {
+            "cs": "Materiál",
+            "en": "Material"
+          },
+          "v": {
+            "cs": "sklo",
+            "en": "glass"
+          }
+        },
+        {
+          "k": {
+            "cs": "Technika",
+            "en": "Technique"
+          },
+          "v": {
+            "cs": "foukané sklo, malba autorskou technikou",
+            "en": "blown glass, painting in the author's own technique"
+          }
+        },
+        {
+          "k": {
+            "cs": "Edice",
+            "en": "Edition"
+          },
+          "v": {
+            "cs": "Každá váza vznikla ve dvou kusech se signací autorky na podstavě.",
+            "en": "Each vase was made in two pieces, signed by the artist on the base."
+          }
+        },
+        {
+          "k": {
+            "cs": "Údržba",
+            "en": "Care"
+          },
+          "v": {
+            "cs": "Jako u běžné skleněné vázy. Neprůhledný povrch navíc pomáhá skrýt drobné nečistoty.",
+            "en": "Same as any glass vase. The opaque surface also helps hide small marks."
+          }
+        },
+        {
+          "k": {
+            "cs": "Originál",
+            "en": "Original"
+          },
+          "v": {
+            "cs": "Dodáváno s certifikátem pravosti podepsaným autorkou.",
+            "en": "Comes with a certificate of authenticity signed by the artist."
+          }
+        }
+      ],
+      "pieces": [
+        {
+          "img": "img/spiky-bila",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQBACdASoOABQAPu1iqU2ppaOiMAgBMB2JbACdMoRwACVgRIKcQ1OfBjvAAP5xaIK5r7ij0gh8kU/G3ldB+ot7vHRY64/8jeLgpT36XTgi4OC6Jro2fZ6tzv0bRfK9390AVKOJVzhv+NpibgAAAA==",
+          "alt": "Bílá váza Spiky",
+          "name": {
+            "cs": "Bílá",
+            "en": "White"
+          },
+          "status": "sale",
+          "price": "14 000 Kč",
+          "specs": [
+            {
+              "k": {
+                "cs": "Výška",
+                "en": "Height"
+              },
+              "v": {
+                "cs": "21 cm",
+                "en": "21 cm"
+              }
+            },
+            {
+              "k": {
+                "cs": "Šířka",
+                "en": "Width"
+              },
+              "v": {
+                "cs": "13 cm",
+                "en": "13 cm"
+              }
+            }
+          ],
+          "note": {
+            "cs": "",
+            "en": ""
+          },
+          "pos": "50% 50%"
+        },
+        {
+          "img": "img/spiky-zelena",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABwAwCdASoNABQAPu1iqU2ppaOiMAgBMB2JZQC7ACHgArrV0tAA/vNr+bqY3GHb2geHddhDBNisQSAAAAA=",
+          "alt": "Zelená váza Spiky",
+          "name": {
+            "cs": "Zelená",
+            "en": "Green"
+          },
+          "status": "sale",
+          "price": "27 000 Kč",
+          "specs": [
+            {
+              "k": {
+                "cs": "Výška",
+                "en": "Height"
+              },
+              "v": {
+                "cs": "33 cm",
+                "en": "33 cm"
+              }
+            },
+            {
+              "k": {
+                "cs": "Šířka",
+                "en": "Width"
+              },
+              "v": {
+                "cs": "14 cm",
+                "en": "14 cm"
+              }
+            }
+          ],
+          "note": {
+            "cs": "",
+            "en": ""
+          },
+          "pos": "62% 50%"
+        },
+        {
+          "img": "img/spiky-cervena",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASoOABQAPu1kqk4ppaQiMAgBMB2JbACdMoR3GQAu2YBivhxG93ckyIAA/qJVPceCcnl9gv+QtOhJatXkI1odh5vvk9eO76Y4Tv4+7WDw7/0YB2+kvRUDeGxCOoWmZY4VQubqS7xvQ1yKQ9KAwBmpfOPqpJGULd8dn/j/rPdBiCkAyfRvNfsp5gAA",
+          "alt": "Červená váza Spiky",
+          "name": {
+            "cs": "Červená",
+            "en": "Red"
+          },
+          "status": "order",
+          "price": "",
+          "specs": [],
+          "note": {
+            "cs": "Aktuálně na výstavě, další kus je možné vyrobit na objednávku.",
+            "en": "Currently on exhibition – another piece can be made to order."
+          },
+          "pos": "50% 50%"
+        }
+      ]
+    },
+    {
+      "id": "marshmallow",
+      "title": "Marshmallow",
+      "layout": "two",
+      "subtitle": {
+        "cs": "sklo, které klame smysly",
+        "en": "glass that tricks the senses"
+      },
+      "paragraphs": [
+        {
+          "cs": "Marshmallow je kolekce skleněných objektů, které si pohrávají s představou o tom, jak by sklo mělo vypadat a působit.",
+          "en": "Marshmallow is a collection of glass objects that play with our idea of how glass should look and feel."
+        },
+        {
+          "cs": "Jejich zaoblené, nepravidelné tvary a barevné povrchy připomínají spíše měkkou, nadýchanou hmotu než tradiční skleněné objekty. Inspirací je svět sladkostí, jejich barevnost, tvary a lákavý vzhled.",
+          "en": "Their rounded, irregular shapes and colourful surfaces evoke a soft, fluffy mass rather than traditional glass. The inspiration is the world of sweets – their colours, shapes and tempting look."
+        },
+        {
+          "cs": "Kamila Vil při tvorbě kombinuje techniku vysokého smaltu s airbrushem a pomocí barevných vrstev proměňuje povrch i celkové vnímání materiálu. Objekty vznikají bez využití rotační formy, což jí umožňuje pracovat s volnějšími a nepravidelnými tvary. Výsledkem jsou objekty, které záměrně klamou smysly a vybízejí k bližšímu prozkoumání.",
+          "en": "Kamila Vil combines high enamel with airbrush, using layers of colour to transform the surface and the whole perception of the material. The objects are made without a rotating mould, which lets her work with freer, irregular forms. The result are objects that deliberately trick the senses and invite a closer look."
+        }
+      ],
+      "badge": {
+        "cs": "",
+        "en": ""
+      },
+      "tech": [
+        {
+          "k": {
+            "cs": "Materiál",
+            "en": "Material"
+          },
+          "v": {
+            "cs": "sklo",
+            "en": "glass"
+          }
+        },
+        {
+          "k": {
+            "cs": "Technika",
+            "en": "Technique"
+          },
+          "v": {
+            "cs": "foukané sklo, vysoký smalt, airbrush",
+            "en": "blown glass, high enamel, airbrush"
+          }
+        },
+        {
+          "k": {
+            "cs": "Údržba",
+            "en": "Care"
+          },
+          "v": {
+            "cs": "Jako u běžné skleněné vázy. Neprůhledný povrch navíc pomáhá skrýt drobné nečistoty.",
+            "en": "Same as any glass vase. The opaque surface also helps hide small marks."
+          }
+        },
+        {
+          "k": {
+            "cs": "Originál",
+            "en": "Original"
+          },
+          "v": {
+            "cs": "Dodáváno s certifikátem pravosti podepsaným autorkou.",
+            "en": "Comes with a certificate of authenticity signed by the artist."
+          }
+        }
+      ],
+      "pieces": [
+        {
+          "img": "img/mini-1",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoUABAAPu1iqU2ppaOiMAgBMB2JaAC/OCHf4/Nl0cHmgAD+82v52cqvtuRs5s1CYPJxB+10BcexO+oQvCAr2eWoQV4/xF9W02m2gAAA",
+          "alt": "Objekt 1. Mini",
+          "name": {
+            "cs": "1. Mini",
+            "en": "1. Mini"
+          },
+          "status": "sale",
+          "price": "8 000 Kč",
+          "specs": [
+            {
+              "k": {
+                "cs": "Rozměry",
+                "en": "Size"
+              },
+              "v": {
+                "cs": "11,5 × 17 × 17 cm",
+                "en": "11,5 × 17 × 17 cm"
+              }
+            },
+            {
+              "k": {
+                "cs": "Barva",
+                "en": "Colour"
+              },
+              "v": {
+                "cs": "perleťová, žlutá, oranžová, petrolejová",
+                "en": "pearl, yellow, orange, petrol"
+              }
+            }
+          ],
+          "note": {
+            "cs": "",
+            "en": ""
+          },
+          "pos": "50% 50%"
+        },
+        {
+          "img": "img/mini-2",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwBACdASoSABQAPu1qq1EppaOiqAqpMB2JaQDQGBEdnsVcDX3kzajMEjAA/u/G+G03LPFFx4oPW79RMCOIAQhKfxbG8u4iQAA=",
+          "alt": "Objekt 2. Mini",
+          "name": {
+            "cs": "2. Mini",
+            "en": "2. Mini"
+          },
+          "status": "sale",
+          "price": "8 000 Kč",
+          "specs": [
+            {
+              "k": {
+                "cs": "Rozměry",
+                "en": "Size"
+              },
+              "v": {
+                "cs": "12 × 16 × 15,5 cm",
+                "en": "12 × 16 × 15,5 cm"
+              }
+            },
+            {
+              "k": {
+                "cs": "Barva",
+                "en": "Colour"
+              },
+              "v": {
+                "cs": "bílá opakní, šedá",
+                "en": "opaque white, grey"
+              }
+            }
+          ],
+          "note": {
+            "cs": "",
+            "en": ""
+          },
+          "pos": "80% 50%"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "title": "Cut",
+      "layout": "two",
+      "subtitle": {
+        "cs": "chci opravdu skrytý předmět vyjmout?",
+        "en": "do I really want to take it out?"
+      },
+      "paragraphs": [
+        {
+          "cs": "Schránka Cut je určena pro předměty, které bychom chtěli skrýt před sebou samými.",
+          "en": "The Cut box is made for things we would like to hide from ourselves."
+        },
+        {
+          "cs": "Těžký skleněný poklop je částečně tvořen střepy, abychom si opravdu uvědomovali, že jej zvedáme. Tíha materiálu nás nutí k použití obou rukou a větší koncentraci na prováděnou činnost. Ostré hrany samy o sobě působí jako výstraha a při nepozorném doteku nás pak skutečně mohou zranit.",
+          "en": "The heavy glass lid is partly made of shards, so that we are truly aware of lifting it. The weight of the material forces us to use both hands and to focus on what we are doing. The sharp edges act as a warning in themselves – and a careless touch really can hurt."
+        },
+        {
+          "cs": "A to vše by v nás mělo vyvolat otázku: Chci opravdu skrytý předmět vyjmout?",
+          "en": "All of this should make us ask: do I really want to take the hidden object out?"
+        }
+      ],
+      "badge": {
+        "cs": "Outstanding design · Národní cena za studentský design",
+        "en": "Outstanding design · National Student Design Award"
+      },
+      "tech": [
+        {
+          "k": {
+            "cs": "Materiál",
+            "en": "Material"
+          },
+          "v": {
+            "cs": "sklo, umělá kožešina",
+            "en": "glass, faux fur"
+          }
+        },
+        {
+          "k": {
+            "cs": "Technika",
+            "en": "Technique"
+          },
+          "v": {
+            "cs": "tavená plastika, odštipované sklo, broušení",
+            "en": "kiln-cast glass, chipped glass, cutting"
+          }
+        },
+        {
+          "k": {
+            "cs": "Edice",
+            "en": "Edition"
+          },
+          "v": {
+            "cs": "Vyrobeno pouze ve třech kusech, s certifikátem pravosti podepsaným autorkou.",
+            "en": "Only three pieces made, each with a certificate of authenticity signed by the artist."
+          }
+        }
+      ],
+      "pieces": [
+        {
+          "img": "img/cut-trio",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAwCdASoUAA0APu1kqU2ppaOiMAgBMB2JZwAAW+pnDi0UkfZDAAAA/u/EXONFKAWcIeKUaXqS9Z8LI/Oq7zKBDAA=",
+          "alt": "Tři schránky Cut s kožešinou",
+          "name": {
+            "cs": "Cut",
+            "en": "Cut"
+          },
+          "status": "sale",
+          "price": "25 000 Kč",
+          "specs": [
+            {
+              "k": {
+                "cs": "Sklo",
+                "en": "Glass"
+              },
+              "v": {
+                "cs": "čiré, matné",
+                "en": "clear, matte"
+              }
+            },
+            {
+              "k": {
+                "cs": "Kožešina",
+                "en": "Fur"
+              },
+              "v": {
+                "cs": "růžová, světle modrá, krémová",
+                "en": "pink, light blue, cream"
+              }
+            },
+            {
+              "k": {
+                "cs": "Rozměry",
+                "en": "Size"
+              },
+              "v": {
+                "cs": "11 × 25 × 13 cm",
+                "en": "11 × 25 × 13 cm"
+              }
+            }
+          ],
+          "note": {
+            "cs": "",
+            "en": ""
+          },
+          "pos": "50% 50%"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "email": "info@kamilavil.com",
+    "phone": "+420 739 247 105",
+    "instagram": "kamila_vil"
+  }
+}

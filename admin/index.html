@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Správa webu · Kamila Vil</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2389d957'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --lime: #89d957; --lime-2: #c9e265; --ink: #0d141a; --muted: #67707a; --line: #e3e6e0;
+  --bg: #f5f6f1; --card: #fff; --red: #d64545; --head: 'Quicksand', system-ui, sans-serif;
+  --r: 16px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: 15px/1.5 'Inter', system-ui, sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--head); letter-spacing: -.02em; margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* buttons & fields */
+.btn { border: 0; border-radius: 99px; padding: 11px 20px; font-weight: 600; cursor: pointer; background: var(--ink); color: #fff; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.btn.lime { background: linear-gradient(120deg, var(--lime), var(--lime-2)); color: var(--ink); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn.small { padding: 7px 14px; font-size: 13px; }
+.btn.danger { background: transparent; color: var(--red); box-shadow: inset 0 0 0 1.5px #f1c9c9; }
+.btn:disabled { opacity: .5; cursor: default; }
+.icon { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 50%; }
+label.f { display: block; }
+label.f > span, .lbl { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 5px; text-transform: uppercase; letter-spacing: .04em; }
+input[type=text], input[type=password], input[type=email], input[type=tel], select, textarea {
+  width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; outline: none; transition: border-color .2s;
+}
+textarea { resize: vertical; min-height: 84px; }
+input:focus, select:focus, textarea:focus { border-color: var(--lime); }
+.bi { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bi .in { position: relative; }
+.bi .in::before { content: attr(data-l); position: absolute; left: 10px; top: 11px; font: 700 10px/1 var(--head); color: var(--muted); background: var(--bg); border-radius: 6px; padding: 3px 5px; pointer-events: none; }
+.bi .in input, .bi .in textarea { padding-left: 42px; }
+@media (max-width: 700px) { .bi { grid-template-columns: 1fr; } }
+
+/* gate */
+.gate { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(1200px 600px at 20% 0%, #dff3c7, transparent), var(--bg); }
+.gate form { width: min(440px, 100%); background: var(--card); border-radius: 24px; padding: 34px; box-shadow: 0 30px 80px -40px rgba(13,20,26,.35); display: grid; gap: 16px; }
+.gate h1 { font-size: 28px; }
+.gate p { margin: 0; color: var(--muted); }
+.gate ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+.gate ol b { color: var(--ink); }
+.err { color: var(--red); font-size: 14px; min-height: 1em; }
+.dot { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(120deg, var(--lime), var(--lime-2)); }
+
+/* app */
+header.top { position: sticky; top: 0; z-index: 10; background: rgba(245,246,241,.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+header.top .in { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 14px; }
+header.top h1 { font-size: 19px; margin-right: auto; display: flex; align-items: center; gap: 10px; }
+header.top h1 i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(120deg, var(--lime), var(--lime-2)); }
+nav.tabs { max-width: 1180px; margin: 0 auto; padding: 0 20px 10px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+nav.tabs button { border: 0; background: transparent; padding: 8px 14px; border-radius: 99px; font-weight: 600; cursor: pointer; white-space: nowrap; color: var(--muted); }
+nav.tabs button.on { background: var(--ink); color: #fff; }
+main { max-width: 1180px; margin: 0 auto; padding: 26px 20px 140px; }
+.panel { background: var(--card); border-radius: 22px; padding: 26px; margin-bottom: 22px; }
+.panel > h2 { font-size: 22px; margin-bottom: 4px; }
+.panel > .hint { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+.stack { display: grid; gap: 14px; }
+
+/* pieces */
+.pieces { display: grid; gap: 18px; }
+.piece { border: 1.5px solid var(--line); border-radius: 20px; padding: 18px; display: grid; grid-template-columns: 220px 1fr; gap: 22px; }
+.piece.new { border-color: var(--lime); }
+.photo { display: grid; gap: 10px; align-content: start; }
+.photo .pic { aspect-ratio: 4/5; border-radius: 14px; overflow: hidden; background: var(--bg) center/cover; position: relative; cursor: pointer; display: grid; place-items: center; color: var(--muted); font-size: 14px; text-align: center; }
+.photo .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo .pic .chg { position: absolute; inset: auto 10px 10px 10px; background: rgba(255,255,255,.92); border-radius: 99px; padding: 7px; font-size: 13px; font-weight: 600; color: var(--ink); opacity: 0; transition: opacity .2s; }
+.photo .pic:hover .chg { opacity: 1; }
+.photo input[type=range] { width: 100%; accent-color: var(--lime); }
+.photo .rng { font-size: 12px; color: var(--muted); }
+.piece .fields { display: grid; gap: 14px; align-content: start; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.specs { display: grid; gap: 8px; }
+.spec { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 34px; gap: 6px; align-items: center; }
+.spec input { padding: 8px 10px; font-size: 14px; }
+.spec .icon, .lst .icon { width: 30px; height: 30px; }
+.piece .acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 14px; grid-column: 1 / -1; }
+.piece .acts .grow { margin-right: auto; font-family: var(--head); font-weight: 700; font-size: 18px; align-self: center; }
+.add { border: 2px dashed var(--line); border-radius: 20px; padding: 22px; background: transparent; cursor: pointer; font-weight: 600; color: var(--muted); width: 100%; }
+.add:hover { border-color: var(--lime); color: var(--ink); }
+.lst { display: grid; gap: 10px; }
+.lst .it { display: grid; grid-template-columns: 1fr 30px; gap: 8px; align-items: start; }
+.lst .it.kv { grid-template-columns: 1fr 1.6fr 30px; }
+.spechead { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 34px; gap: 6px; font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+@media (max-width: 800px) {
+  .piece { grid-template-columns: 1fr; }
+  .photo { grid-template-columns: 140px 1fr; align-items: start; }
+  .spec, .spechead { grid-template-columns: 1fr 1fr 30px; }
+  .spec input:nth-child(2), .spec input:nth-child(4), .spechead span:nth-child(2), .spechead span:nth-child(4) { display: none; }
+  .row2, .lst .it.kv { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  header.top .in { gap: 8px; padding: 10px 14px; }
+  header.top h1 { font-size: 16px; }
+  header.top .btn.small { padding: 6px 11px; font-size: 12px; }
+  .panel { padding: 18px; }
+  .piece { padding: 14px; }
+}
+/* publish bar */
+.pub { position: fixed; left: 50%; bottom: 18px; translate: -50% 0; z-index: 20; background: var(--ink); color: #fff; border-radius: 99px; padding: 8px 8px 8px 22px; display: flex; align-items: center; gap: 12px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.5); max-width: calc(100% - 24px); }
+.pub .msg { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pub .btn.ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.25); }
+.toast { position: fixed; top: 18px; left: 50%; translate: -50% 0; z-index: 40; background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 14px; font-size: 14px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.5); max-width: calc(100% - 24px); }
+.toast.bad { background: var(--red); }
+
+/* preview */
+.pv { position: fixed; inset: 0; z-index: 30; background: rgba(13,20,26,.6); display: grid; grid-template-rows: auto 1fr; }
+.pv .bar { display: flex; gap: 10px; align-items: center; padding: 10px 14px; background: var(--ink); color: #fff; }
+.pv .bar b { margin-right: auto; font-family: var(--head); }
+.pv iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+.pv .bar .btn.ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.25); }
+.busy { position: fixed; inset: 0; z-index: 50; background: rgba(245,246,241,.8); backdrop-filter: blur(4px); display: grid; place-items: center; font-family: var(--head); font-weight: 700; font-size: 20px; }
+</style>
+</head>
+<body>
+
+<!-- first run: store the GitHub token encrypted with a password -->
+<div class="gate" id="setup" hidden>
+  <form autocomplete="off">
+    <div class="dot"></div>
+    <h1>Nastavení správy webu</h1>
+    <p>Jednorázový krok. Web se upravuje přes GitHub, proto potřebuje přístupový klíč (token). Uloží se zašifrovaný tvým heslem, bez hesla je k ničemu.</p>
+    <ol>
+      <li>Na GitHubu (účet <b>kamilavil</b>) otevři <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">nový Fine-grained token</a>.</li>
+      <li>Expiration: <b>1 rok</b> · Repository access: <b>Only select repositories → kamilavil/web</b></li>
+      <li>Permissions → Repository → <b>Contents: Read and write</b>. Nic jiného.</li>
+      <li>Vygeneruj, zkopíruj a vlož sem.</li>
+    </ol>
+    <label class="f"><span>Token z GitHubu</span><input type="password" name="token" placeholder="github_pat_…" required></label>
+    <label class="f"><span>Heslo do správy (min. 12 znaků)</span><input type="password" name="pw" minlength="12" required autocomplete="new-password"></label>
+    <label class="f"><span>Heslo znovu</span><input type="password" name="pw2" minlength="12" required autocomplete="new-password"></label>
+    <div class="err"></div>
+    <button class="btn lime" type="submit">Uložit a pokračovat</button>
+  </form>
+</div>
+
+<div class="gate" id="login" hidden>
+  <form>
+    <div class="dot"></div>
+    <h1>Správa webu</h1>
+    <p>kamilavil.com</p>
+    <input type="text" name="username" value="kamilavil" autocomplete="username" hidden>
+    <label class="f"><span>Heslo</span><input type="password" name="pw" required autocomplete="current-password" autofocus></label>
+    <div class="err"></div>
+    <button class="btn lime" type="submit">Přihlásit</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="in">
+      <h1><i></i>Správa webu</h1>
+      <a class="btn ghost small" href="../" target="_blank" rel="noopener">Otevřít web</a>
+      <button class="btn ghost small" id="logout" type="button">Odhlásit</button>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+  </header>
+  <main id="main"></main>
+  <div class="pub">
+    <span class="msg" id="pubmsg">Vše je uložené</span>
+    <button class="btn ghost small" id="preview" type="button">Náhled</button>
+    <button class="btn lime small" id="publish" type="button" disabled>Publikovat</button>
+  </div>
+</div>
+
+<input type="file" id="file" accept="image/*" hidden>
+
+<script type="module">
+import { render, usedImages, checkPiece } from './cms.js';
+
+const OWNER = 'kamilavil', REPO = 'web';
+const qs = new URLSearchParams(location.search);
+// a different branch is only for testing the admin itself
+const BRANCH = qs.get('branch') || 'main';
+const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+const $ = (s, r = document) => r.querySelector(s);
+
+/* ---------------- crypto: token encrypted with the password ---------------- */
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function keyFrom(pw, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function seal(token, pw) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 600000;
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await keyFrom(pw, salt, iter), enc.encode(token));
+  return { v: 1, kdf: 'PBKDF2-SHA256', iter, salt: b64(salt), iv: b64(iv), ct: b64(ct) };
+}
+async function unseal(vault, pw) {
+  const key = await keyFrom(pw, unb64(vault.salt), vault.iter);
+  return dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(vault.iv) }, key, unb64(vault.ct)));
+}
+
+/* ---------------- GitHub API ---------------- */
+let TOKEN = null;
+async function gh(path, opts = {}) {
+  const r = await fetch(path.startsWith('http') ? path : API + path, {
+    ...opts, cache: 'no-store',
+    headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(TOKEN && { Authorization: `Bearer ${TOKEN}` }), ...(opts.body && { 'Content-Type': 'application/json' }) },
+  });
+  if (!r.ok) {
+    const e = new Error(`GitHub ${r.status}: ${(await r.json().catch(() => ({}))).message || r.statusText}`);
+    e.status = r.status; throw e;
+  }
+  return r.status === 204 ? null : r.json();
+}
+const utf8 = s => dec.decode(unb64(s.replace(/\n/g, '')));
+const getFile = async (path, ref) => utf8((await gh(`/contents/${path}?ref=${ref}`)).content);
+const blobB64 = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result.split(',')[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
+
+// writes files (and deletions) as one commit on top of `parent`
+async function commit(files, message, parent) {
+  const head = await gh(`/git/commits/${parent}`);
+  const tree = [];
+  for (const f of files) {
+    if (f.delete) { tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null }); continue; }
+    const blob = f.blob
+      ? await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: await blobB64(f.blob), encoding: 'base64' }) })
+      : await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: f.text, encoding: 'utf-8' }) });
+    tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
+  }
+  const t = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: head.tree.sha, tree }) });
+  const c = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message, tree: t.sha, parents: [parent] }) });
+  await gh(`/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: c.sha, force: false }) });
+  return c.sha;
+}
+const headSha = async () => (await gh(`/git/ref/heads/${BRANCH}`)).object.sha;
+
+/* ---------------- ui helpers ---------------- */
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'value') e.value = v;
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  kids.flat().forEach(k => k != null && e.append(k));
+  return e;
+}
+let toastT;
+function toast(msg, bad) {
+  document.querySelector('.toast')?.remove();
+  const t = el('div', { class: 'toast' + (bad ? ' bad' : '') }, msg);
+  document.body.append(t); clearTimeout(toastT); toastT = setTimeout(() => t.remove(), bad ? 7000 : 3500);
+}
+function busy(msg) {
+  const b = el('div', { class: 'busy' }, msg); document.body.append(b);
+  return { set: m => b.textContent = m, done: () => b.remove() };
+}
+const show = id => ['setup', 'login', 'app'].forEach(x => $('#' + x).hidden = x !== id);
+
+/* ---------------- state ---------------- */
+let content, saved, baseSha, template;
+const newImgs = new Map(); // img base path -> { files: {480, 960, 1440}, ext, url }
+let tab = 0;
+const clone = o => JSON.parse(JSON.stringify(o));
+const dirty = () => JSON.stringify(content) !== saved;
+function changed() {
+  const d = dirty();
+  $('#publish').disabled = !d;
+  $('#pubmsg').textContent = d ? 'Máš neuložené změny' : 'Vše je publikované';
+}
+addEventListener('beforeunload', e => { if (content && dirty()) e.preventDefault(); });
+
+// two inputs bound to obj[key].cs / obj[key].en
+function bi(label, obj, key, { area = false, ph = '' } = {}) {
+  obj[key] ||= { cs: '', en: '' };
+  const mk = l => {
+    const inp = el(area ? 'textarea' : 'input', { type: 'text', value: obj[key][l], placeholder: l === 'en' ? 'anglicky' : ph, oninput: e => { obj[key][l] = e.target.value; changed(); } });
+    if (area) inp.value = obj[key][l];
+    return el('div', { class: 'in', 'data-l': l === 'cs' ? 'CZ' : 'EN' }, inp);
+  };
+  return el('div', {}, label && el('span', { class: 'lbl' }, label), el('div', { class: 'bi' }, mk('cs'), mk('en')));
+}
+const move = (arr, i, d) => { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; };
+
+/* ---------------- images ---------------- */
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'kus';
+const toBlob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
+async function processImage(file, name) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  let type = 'image/webp', ext = 'webp';
+  const files = {};
+  for (const w of [480, 960, 1440]) {
+    const cw = Math.min(w, bmp.width), ch = Math.round(bmp.height * cw / bmp.width);
+    const c = el('canvas'); c.width = cw; c.height = ch;
+    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, 0, 0, cw, ch);
+    let b = await toBlob(c, type, .82);
+    if (b.type !== type) { type = 'image/jpeg'; ext = 'jpg'; b = await toBlob(c, type, .85); } // Safari cannot encode webp
+    files[w] = b;
+  }
+  const c = el('canvas'); c.width = 16; c.height = Math.max(1, Math.round(bmp.height * 16 / bmp.width));
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  const lqip = c.toDataURL(type, .4);
+  const img = `img/${slug(name)}-${Math.random().toString(36).slice(2, 6)}`;
+  const urls = Object.fromEntries(Object.entries(files).map(([w, b]) => [w, URL.createObjectURL(b)]));
+  newImgs.set(img, { files, ext, urls, url: urls[960] });
+  return { img, ext, lqip };
+}
+function pickImage() {
+  return new Promise(res => {
+    const f = $('#file'); f.value = '';
+    f.onchange = () => res(f.files[0] || null);
+    f.click();
+  });
+}
+const imgUrl = p => newImgs.get(p.img)?.url || (p.img ? `../${p.img}-960.${p.ext}` : '');
+
+/* ---------------- editor ---------------- */
+function renderTabs() {
+  const names = [...content.collections.map(c => c.title), 'Kontakt'];
+  $('#tabs').replaceChildren(...names.map((n, i) => el('button', { type: 'button', class: i === tab ? 'on' : '', onclick: () => { tab = i; draw(); scrollTo(0, 0); } }, n)));
+}
+function draw() {
+  renderTabs();
+  const col = content.collections[tab];
+  $('#main').replaceChildren(...(col ? collectionView(col) : [contactView()]));
+}
+
+function pieceView(col, p, i) {
+  const photo = el('div', { class: 'pic', title: 'Změnit fotku', onclick: async () => {
+    const f = await pickImage(); if (!f) return;
+    const b = busy('Zpracovávám fotku…');
+    try { Object.assign(p, await processImage(f, p.name?.cs || col.title)); changed(); draw(); }
+    catch (e) { toast('Fotku se nepodařilo načíst: ' + e.message, true); }
+    finally { b.done(); }
+  } });
+  if (p.img) {
+    const im = el('img', { src: imgUrl(p), alt: '' }); im.style.objectPosition = p.pos || '50% 50%';
+    photo.append(im, el('span', { class: 'chg' }, 'Změnit fotku'));
+  } else photo.append('Klikni a vyber fotku');
+
+  const x = parseInt((p.pos || '50% 50%').split(' ')[0]);
+  const range = el('input', { type: 'range', min: 0, max: 100, value: x, oninput: e => {
+    p.pos = `${e.target.value}% 50%`; const im = $('img', photo); if (im) im.style.objectPosition = p.pos; changed();
+  } });
+
+  const priceIn = el('input', { type: 'text', value: p.price || '', placeholder: 'např. 14 000 Kč', oninput: e => { p.price = e.target.value; changed(); } });
+  const priceWrap = el('label', { class: 'f' }, el('span', {}, 'Cena'), priceIn);
+  priceWrap.hidden = p.status !== 'sale';
+  const status = el('select', { onchange: e => { p.status = e.target.value; priceWrap.hidden = p.status !== 'sale'; changed(); } },
+    [['sale', 'Na prodej (s cenou)'], ['order', 'Na objednávku'], ['sold', 'Prodáno'], ['none', 'Bez ceny']].map(([v, t]) => el('option', { value: v, selected: p.status === v }, t)));
+
+  p.specs ||= [];
+  const specs = el('div', { class: 'specs' },
+    p.specs.length ? el('div', { class: 'spechead' }, el('span', {}, 'Parametr'), el('span', {}, 'anglicky'), el('span', {}, 'Hodnota'), el('span', {}, 'anglicky'), el('span')) : null,
+    p.specs.map((s, j) => {
+      s.k ||= { cs: '', en: '' }; s.v ||= { cs: '', en: '' };
+      const inp = (o, l, ph) => el('input', { type: 'text', value: o[l], placeholder: ph, oninput: e => { o[l] = e.target.value; changed(); } });
+      return el('div', { class: 'spec' }, inp(s.k, 'cs', 'Výška'), inp(s.k, 'en', 'Height'), inp(s.v, 'cs', '21 cm'), inp(s.v, 'en', '21 cm'),
+        el('button', { type: 'button', class: 'btn ghost icon', title: 'Odebrat', onclick: () => { p.specs.splice(j, 1); changed(); draw(); } }, '×'));
+    }),
+    el('div', {}, el('button', { type: 'button', class: 'btn ghost small', onclick: () => { p.specs.push({ k: { cs: '', en: '' }, v: { cs: '', en: '' } }); changed(); draw(); } }, '+ Přidat parametr')));
+
+  return el('div', { class: 'piece' + (newImgs.has(p.img) ? ' new' : '') },
+    el('div', { class: 'photo' }, photo, p.img ? el('div', {}, el('div', { class: 'rng' }, 'Posun výřezu fotky ↔'), range) : null),
+    el('div', { class: 'fields' },
+      bi('Název', p, 'name', { ph: 'např. Liči' }),
+      el('div', { class: 'row2' }, el('label', { class: 'f' }, el('span', {}, 'Stav'), status), priceWrap),
+      el('div', {}, el('span', { class: 'lbl' }, 'Parametry'), specs),
+      bi('Poznámka (nepovinné)', p, 'note', { ph: 'např. Aktuálně na výstavě' }),
+      el('label', { class: 'f' }, el('span', {}, 'Popis fotky pro nevidomé (nepovinné)'), el('input', { type: 'text', value: p.alt || '', oninput: e => { p.alt = e.target.value; changed(); } })),
+    ),
+    el('div', { class: 'acts' },
+      el('span', { class: 'grow' }, `${i + 1}. ${p.name?.cs || 'Nový kus'}`),
+      el('button', { type: 'button', class: 'btn ghost small', disabled: i === 0, onclick: () => { move(col.pieces, i, -1); changed(); draw(); } }, '↑ Výš'),
+      el('button', { type: 'button', class: 'btn ghost small', disabled: i === col.pieces.length - 1, onclick: () => { move(col.pieces, i, 1); changed(); draw(); } }, '↓ Níž'),
+      el('button', { type: 'button', class: 'btn danger small', onclick: () => {
+        if (!confirm(`Opravdu smazat „${p.name?.cs || 'tento kus'}“?`)) return;
+        col.pieces.splice(i, 1); changed(); draw();
+      } }, 'Smazat'),
+    ));
+}
+
+function listView(arr, make, blank, label) {
+  return el('div', { class: 'lst' },
+    arr.map((it, i) => el('div', { class: 'it' }, make(it, i),
+      el('button', { type: 'button', class: 'btn ghost icon', title: 'Odebrat', onclick: () => { arr.splice(i, 1); changed(); draw(); } }, '×'))),
+    el('div', {}, el('button', { type: 'button', class: 'btn ghost small', onclick: () => { arr.push(blank()); changed(); draw(); } }, label)));
+}
+
+function collectionView(col) {
+  col.pieces ||= []; col.paragraphs ||= []; col.tech ||= [];
+  return [
+    el('section', { class: 'panel' },
+      el('h2', {}, `${col.title} · kusy`),
+      el('p', { class: 'hint' }, 'Objekty s fotkou, cenou a parametry. Pořadí tady odpovídá pořadí na webu.'),
+      el('div', { class: 'pieces' },
+        col.pieces.map((p, i) => pieceView(col, p, i)),
+        el('button', { type: 'button', class: 'add', onclick: async () => {
+          const f = await pickImage(); if (!f) return;
+          const b = busy('Zpracovávám fotku…');
+          try {
+            const p = { ...(await processImage(f, col.title)), pos: '50% 50%', alt: '', name: { cs: '', en: '' }, status: 'sale', price: '', specs: [], note: { cs: '', en: '' } };
+            col.pieces.push(p); changed(); draw();
+            setTimeout(() => $('.piece:last-of-type input')?.focus(), 50);
+          } catch (e) { toast('Fotku se nepodařilo načíst: ' + e.message, true); }
+          finally { b.done(); }
+        } }, '+ Přidat nový kus (vybrat fotku)'))),
+    el('section', { class: 'panel stack' },
+      el('h2', {}, 'Texty kolekce'),
+      bi('Podnadpis (ručním písmem)', col, 'subtitle'),
+      el('div', {}, el('span', { class: 'lbl' }, 'Odstavce'),
+        listView(col.paragraphs, (t, i) => bi('', col.paragraphs, i, { area: true }), () => ({ cs: '', en: '' }), '+ Přidat odstavec')),
+      bi('Ocenění (nepovinné)', col, 'badge')),
+    el('section', { class: 'panel stack' },
+      el('h2', {}, 'Technické informace'),
+      listView(col.tech, r => el('div', { class: 'stack' }, bi('', r, 'k', { ph: 'Materiál' }), bi('', r, 'v', { ph: 'sklo' })), () => ({ k: { cs: '', en: '' }, v: { cs: '', en: '' } }), '+ Přidat řádek')),
+  ];
+}
+
+function contactView() {
+  const c = content.contact;
+  const f = (label, key, type, ph) => el('label', { class: 'f' }, el('span', {}, label), el('input', { type, value: c[key] || '', placeholder: ph, oninput: e => { c[key] = e.target.value; changed(); } }));
+  return el('section', { class: 'panel stack' },
+    el('h2', {}, 'Kontakt'),
+    el('p', { class: 'hint' }, 'Zobrazuje se dole na webu.'),
+    f('E-mail', 'email', 'email', 'info@kamilavil.com'),
+    f('Telefon', 'phone', 'tel', '+420 739 247 105'),
+    f('Instagram (bez @)', 'instagram', 'text', 'kamila_vil'));
+}
+
+/* ---------------- preview & publish ---------------- */
+function validate() {
+  for (const col of content.collections) for (const p of col.pieces) {
+    if (!p.img) throw new Error(`${col.title}: jeden kus nemá fotku`);
+    if (!p.name?.cs?.trim()) throw new Error(`${col.title}: jeden kus nemá název`);
+    if (p.status === 'sale' && !p.price?.trim()) throw new Error(`${col.title} / ${p.name.cs}: chybí cena (nebo zvol jiný stav)`);
+    checkPiece(p);
+  }
+}
+function buildHtml() { validate(); return render(template, content); }
+
+$('#preview').addEventListener('click', () => {
+  let html;
+  try { html = buildHtml(); } catch (e) { return toast(e.message, true); }
+  // photos that are not uploaded yet are shown from memory
+  for (const [img, n] of newImgs) for (const w of [480, 960, 1440]) html = html.split(`${img}-${w}.${n.ext}`).join(n.urls[w]);
+  html = html.replace('<head>', `<head><base href="${new URL('../', location).href}">`);
+  const pv = el('div', { class: 'pv' },
+    el('div', { class: 'bar' }, el('b', {}, 'Náhled (zatím nepublikováno)'),
+      el('button', { type: 'button', class: 'btn ghost small', onclick: () => pv.remove() }, 'Zavřít')),
+    el('iframe', { srcdoc: html }));
+  document.body.append(pv);
+});
+
+$('#publish').addEventListener('click', async () => {
+  let html;
+  try { html = buildHtml(); } catch (e) { return toast(e.message, true); }
+  const b = busy('Publikuji…');
+  try {
+    if (await headSha() !== baseSha) throw new Error('Web se mezitím změnil jinde. Obnov stránku (změny se ztratí) a zkus to znovu.');
+    const used = usedImages(html), before = usedImages(template);
+    const files = [];
+    for (const [img, n] of newImgs) if ([...used].some(u => u.startsWith(img + '-')))
+      for (const w of [480, 960, 1440]) files.push({ path: `${img}-${w}.${n.ext}`, blob: n.files[w] });
+    for (const path of before) if (!used.has(path)) files.push({ path, delete: true });
+    files.push({ path: 'content.json', text: JSON.stringify(content, null, 2) + '\n' }, { path: 'index.html', text: html });
+    b.set(`Nahrávám (${files.length} souborů)…`);
+    baseSha = await commit(files, 'Update content from admin', baseSha);
+    template = html; saved = JSON.stringify(content); newImgs.clear();
+    changed(); draw();
+    toast('Hotovo ✓ Web se aktualizuje zhruba do minuty.');
+  } catch (e) { toast('Nepodařilo se publikovat: ' + e.message, true); }
+  finally { b.done(); }
+});
+
+/* ---------------- boot ---------------- */
+async function load() {
+  baseSha = await headSha();
+  const [c, t] = await Promise.all([getFile('content.json', baseSha), getFile('index.html', baseSha)]);
+  content = JSON.parse(c); template = t; saved = JSON.stringify(content);
+  show('app'); draw(); changed();
+}
+async function start(token) {
+  TOKEN = token;
+  try { await load(); sessionStorage.setItem('kv-admin', token); }
+  catch (e) {
+    TOKEN = null; sessionStorage.removeItem('kv-admin');
+    if (e.status === 401) { show('login'); $('#login .err').textContent = 'Platnost přístupu vypršela, je potřeba nový token (?setup).'; }
+    else { show('login'); $('#login .err').textContent = 'Načtení selhalo: ' + e.message; }
+  }
+}
+
+$('#logout').addEventListener('click', () => {
+  if (dirty() && !confirm('Máš neuložené změny. Opravdu odhlásit?')) return;
+  sessionStorage.removeItem('kv-admin'); location.reload();
+});
+
+$('#setup form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, err = $('.err', f);
+  const token = f.token.value.trim(), pw = f.pw.value;
+  if (pw !== f.pw2.value) return err.textContent = 'Hesla se neshodují';
+  err.textContent = '';
+  const b = busy('Ověřuji token…');
+  try {
+    TOKEN = token;
+    await gh(''); // token can see the repo
+    const vault = await seal(token, pw);
+    b.set('Ukládám…');
+    await commit([{ path: 'admin/vault.json', text: JSON.stringify(vault, null, 2) + '\n' }], 'Admin: store encrypted access token', await headSha());
+    history.replaceState(null, '', location.pathname + (qs.get('branch') ? `?branch=${BRANCH}` : ''));
+    await start(token);
+  } catch (e) { TOKEN = null; err.textContent = e.status === 401 || e.status === 404 ? 'Token nefunguje nebo nemá přístup k repozitáři kamilavil/web' : e.message; }
+  finally { b.done(); }
+});
+
+let VAULT;
+$('#login form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('.err', e.target); err.textContent = '';
+  const b = busy('Přihlašuji…');
+  try { await start(await unseal(VAULT, e.target.pw.value)); }
+  catch { err.textContent = 'Špatné heslo'; }
+  finally { b.done(); }
+});
+
+(async () => {
+  // the vault is public; without the password it is just random bytes
+  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const vaultUrl = local || !qs.get('branch') ? `vault.json?${Date.now()}` : `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/admin/vault.json?${Date.now()}`;
+  try { VAULT = await (await fetch(vaultUrl, { cache: 'no-store' })).json(); } catch { VAULT = null; }
+  if (!VAULT || qs.has('setup')) return show('setup');
+  const t = sessionStorage.getItem('kv-admin');
+  if (t) return start(t);
+  show('login');
+})();
+</script>
+</body>
+</html>
