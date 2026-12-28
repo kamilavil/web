@@ -94,7 +94,8 @@ main { max-width: 1180px; margin: 0 auto; padding: 26px 20px 140px; }
 .spechead { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 34px; gap: 6px; font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 @media (max-width: 800px) {
   .piece { grid-template-columns: 1fr; }
-  .photo { grid-template-columns: 140px 1fr; align-items: start; }
+  .piece .photo { grid-template-columns: 140px 1fr; align-items: start; }
+  .piece .photo > input { grid-column: 1 / -1; }
   .spec, .spechead { grid-template-columns: 1fr 1fr 30px; }
   .spec input:nth-child(2), .spec input:nth-child(4), .spechead span:nth-child(2), .spechead span:nth-child(4) { display: none; }
   .row2, .lst .it.kv { grid-template-columns: 1fr; }
@@ -107,6 +108,22 @@ main { max-width: 1180px; margin: 0 auto; padding: 26px 20px 140px; }
   .panel { padding: 18px; }
   .piece { padding: 14px; }
 }
+/* collection settings */
+.sw { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw button { width: 42px; height: 42px; border-radius: 12px; border: 1.5px solid var(--line); cursor: pointer; font: 700 13px/1 var(--head); }
+.sw button.on { outline: 3px solid var(--lime); outline-offset: 2px; }
+.acts2 { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; border-top: 1px solid var(--line); padding-top: 14px; }
+.acts2 .grow { margin-right: auto; color: var(--muted); font-weight: 600; }
+nav.tabs button.plus { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.covers { display: grid; grid-template-columns: 1.6fr 1fr; gap: 22px; align-items: start; }
+.photo .pic.wide { aspect-ratio: 16/9; }
+.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.gal .g { border-radius: 14px; overflow: hidden; background: var(--bg); aspect-ratio: 3/4; position: relative; }
+.gal .g img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gal .ga { position: absolute; inset: auto 6px 6px 6px; display: flex; gap: 4px; justify-content: center; }
+.gal .ga .icon { width: 30px; height: 30px; background: rgba(255,255,255,.92); }
+.gal .add.g { padding: 0; }
+@media (max-width: 800px) { .covers { grid-template-columns: 1fr; } }
 /* publish bar */
 .pub { position: fixed; left: 50%; bottom: 18px; translate: -50% 0; z-index: 20; background: var(--ink); color: #fff; border-radius: 99px; padding: 8px 8px 8px 22px; display: flex; align-items: center; gap: 12px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.5); max-width: calc(100% - 24px); }
 .pub .msg { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -177,7 +194,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 26px 20px 140px; }
 <input type="file" id="file" accept="image/*" hidden>
 
 <script type="module">
-import { render, usedImages, checkPiece } from './cms.js';
+import { render, usedImages, checkPiece, checkCollection, collectionId } from './cms.js';
 
 const OWNER = 'kamilavil', REPO = 'web';
 const qs = new URLSearchParams(location.search);
@@ -266,7 +283,7 @@ const show = id => ['setup', 'login', 'app'].forEach(x => $('#' + x).hidden = x 
 /* ---------------- state ---------------- */
 let content, saved, baseSha, template;
 const newImgs = new Map(); // img base path -> { files: {480, 960, 1440}, ext, url }
-let tab = 0;
+let tab = 'intro';
 const clone = o => JSON.parse(JSON.stringify(o));
 const dirty = () => JSON.stringify(content) !== saved;
 function changed() {
@@ -321,34 +338,61 @@ function pickImage() {
 const imgUrl = p => newImgs.get(p.img)?.url || (p.img ? `../${p.img}-960.${p.ext}` : '');
 
 /* ---------------- editor ---------------- */
+// tabs: 'intro', a collection index, 'process', 'contact'
+const COLORS = [
+  ['#0c140e', '#f1f5ec', 'Tmavě zelená'], ['#eaf2fc', '#0d141a', 'Světle modrá'], ['#f6f3fb', '#0d141a', 'Levandulová'],
+  ['#fdf5f8', '#0d141a', 'Růžová'], ['#fbf6ea', '#0d141a', 'Krémová'], ['#eef6e6', '#0d141a', 'Mátová'],
+  ['#fff6db', '#0d141a', 'Žlutá'], ['#15121c', '#f3f0fa', 'Tmavě fialová'],
+];
 function renderTabs() {
-  const names = [...content.collections.map(c => c.title), 'Kontakt'];
-  $('#tabs').replaceChildren(...names.map((n, i) => el('button', { type: 'button', class: i === tab ? 'on' : '', onclick: () => { tab = i; draw(); scrollTo(0, 0); } }, n)));
+  const t = (key, name, cls = '') => el('button', { type: 'button', class: (tab === key ? 'on ' : '') + cls, onclick: () => { tab = key; draw(); scrollTo(0, 0); } }, name);
+  $('#tabs').replaceChildren(
+    t('intro', 'Úvod a autorka'),
+    ...content.collections.map((c, i) => t(i, c.title || 'Nová kolekce')),
+    el('button', { type: 'button', class: 'plus', onclick: addCollection }, '+ Nová kolekce'),
+    t('process', 'Ve sklárně'),
+    t('contact', 'Kontakt'));
 }
 function draw() {
+  if (typeof tab === 'number' && !content.collections[tab]) tab = 'intro';
   renderTabs();
   const col = content.collections[tab];
-  $('#main').replaceChildren(...(col ? collectionView(col) : [contactView()]));
+  $('#main').replaceChildren(...(col ? collectionView(col, tab)
+    : tab === 'process' ? processView() : tab === 'contact' ? [contactView()] : introView()));
+}
+const panel = (title, hint, ...kids) => el('section', { class: 'panel stack' }, el('h2', {}, title), hint && el('p', { class: 'hint' }, hint), ...kids);
+
+async function withPhoto(name, apply) {
+  const f = await pickImage(); if (!f) return;
+  const b = busy('Zpracovávám fotku…');
+  try { apply(await processImage(f, name)); changed(); draw(); }
+  catch (e) { toast('Fotku se nepodařilo načíst: ' + e.message, true); }
+  finally { b.done(); }
+}
+
+// a photo box bound to obj[key]; axis 'x' or 'y' adds a crop slider
+function imageField(obj, key, { name, axis, wide, removable } = {}) {
+  const im = obj[key];
+  const pic = el('div', { class: 'pic' + (wide ? ' wide' : ''), title: 'Změnit fotku', onclick: () => withPhoto(name, r => { obj[key] = { ...r, alt: im?.alt || '', pos: '50% 50%' }; }) });
+  if (im?.img) {
+    const i = el('img', { src: imgUrl(im), alt: '' }); i.style.objectPosition = im.pos || '50% 50%';
+    pic.append(i, el('span', { class: 'chg' }, 'Změnit fotku'));
+  } else pic.append('Klikni a vyber fotku');
+  const out = el('div', { class: 'photo' }, pic);
+  if (im?.img && axis) {
+    const [x, y] = (im.pos || '50% 50%').split(' ').map(v => parseInt(v));
+    out.append(el('div', {}, el('div', { class: 'rng' }, axis === 'x' ? 'Posun výřezu ↔' : 'Posun výřezu ↕'),
+      el('input', { type: 'range', min: 0, max: 100, value: axis === 'x' ? x : y, oninput: e => {
+        im.pos = axis === 'x' ? `${e.target.value}% ${y}%` : `${x}% ${e.target.value}%`;
+        $('img', pic).style.objectPosition = im.pos; changed();
+      } })));
+  }
+  if (im?.img) out.append(el('input', { type: 'text', value: im.alt || '', placeholder: 'Popis fotky (nepovinné)', oninput: e => { im.alt = e.target.value; changed(); } }));
+  if (im?.img && removable) out.append(el('div', {}, el('button', { type: 'button', class: 'btn danger small', onclick: () => { obj[key] = null; changed(); draw(); } }, 'Odebrat fotku')));
+  return out;
 }
 
 function pieceView(col, p, i) {
-  const photo = el('div', { class: 'pic', title: 'Změnit fotku', onclick: async () => {
-    const f = await pickImage(); if (!f) return;
-    const b = busy('Zpracovávám fotku…');
-    try { Object.assign(p, await processImage(f, p.name?.cs || col.title)); changed(); draw(); }
-    catch (e) { toast('Fotku se nepodařilo načíst: ' + e.message, true); }
-    finally { b.done(); }
-  } });
-  if (p.img) {
-    const im = el('img', { src: imgUrl(p), alt: '' }); im.style.objectPosition = p.pos || '50% 50%';
-    photo.append(im, el('span', { class: 'chg' }, 'Změnit fotku'));
-  } else photo.append('Klikni a vyber fotku');
-
-  const x = parseInt((p.pos || '50% 50%').split(' ')[0]);
-  const range = el('input', { type: 'range', min: 0, max: 100, value: x, oninput: e => {
-    p.pos = `${e.target.value}% 50%`; const im = $('img', photo); if (im) im.style.objectPosition = p.pos; changed();
-  } });
-
   const priceIn = el('input', { type: 'text', value: p.price || '', placeholder: 'např. 14 000 Kč', oninput: e => { p.price = e.target.value; changed(); } });
   const priceWrap = el('label', { class: 'f' }, el('span', {}, 'Cena'), priceIn);
   priceWrap.hidden = p.status !== 'sale';
@@ -366,14 +410,18 @@ function pieceView(col, p, i) {
     }),
     el('div', {}, el('button', { type: 'button', class: 'btn ghost small', onclick: () => { p.specs.push({ k: { cs: '', en: '' }, v: { cs: '', en: '' } }); changed(); draw(); } }, '+ Přidat parametr')));
 
+  // pieces keep img/ext/lqip/pos/alt on the piece itself
+  const holder = { im: p };
+  const photo = imageField(holder, 'im', { name: p.name?.cs || col.title, axis: 'x' });
+  $('.pic', photo).onclick = e => { e.stopPropagation(); withPhoto(p.name?.cs || col.title, r => Object.assign(p, r, { pos: '50% 50%' })); };
+
   return el('div', { class: 'piece' + (newImgs.has(p.img) ? ' new' : '') },
-    el('div', { class: 'photo' }, photo, p.img ? el('div', {}, el('div', { class: 'rng' }, 'Posun výřezu fotky ↔'), range) : null),
+    photo,
     el('div', { class: 'fields' },
       bi('Název', p, 'name', { ph: 'např. Liči' }),
       el('div', { class: 'row2' }, el('label', { class: 'f' }, el('span', {}, 'Stav'), status), priceWrap),
       el('div', {}, el('span', { class: 'lbl' }, 'Parametry'), specs),
       bi('Poznámka (nepovinné)', p, 'note', { ph: 'např. Aktuálně na výstavě' }),
-      el('label', { class: 'f' }, el('span', {}, 'Popis fotky pro nevidomé (nepovinné)'), el('input', { type: 'text', value: p.alt || '', oninput: e => { p.alt = e.target.value; changed(); } })),
     ),
     el('div', { class: 'acts' },
       el('span', { class: 'grow' }, `${i + 1}. ${p.name?.cs || 'Nový kus'}`),
@@ -392,43 +440,104 @@ function listView(arr, make, blank, label) {
       el('button', { type: 'button', class: 'btn ghost icon', title: 'Odebrat', onclick: () => { arr.splice(i, 1); changed(); draw(); } }, '×'))),
     el('div', {}, el('button', { type: 'button', class: 'btn ghost small', onclick: () => { arr.push(blank()); changed(); draw(); } }, label)));
 }
+const textList = (arr, label, opts) => listView(arr, (t, i) => bi('', arr, i, opts), () => ({ cs: '', en: '' }), label);
 
-function collectionView(col) {
-  col.pieces ||= []; col.paragraphs ||= []; col.tech ||= [];
+function addCollection() {
+  content.collections.push({
+    id: '', title: '', kicker: { cs: 'Kolekce', en: 'Collection' }, bg: COLORS[4][0], fg: COLORS[4][1], layout: 'three',
+    cover: null, side: null, subtitle: { cs: '', en: '' }, paragraphs: [{ cs: '', en: '' }], badge: { cs: '', en: '' },
+    pieces: [], gallery: [], tech: [{ k: { cs: 'Materiál', en: 'Material' }, v: { cs: 'sklo', en: 'glass' } }],
+  });
+  tab = content.collections.length - 1; changed(); draw(); scrollTo(0, 0);
+  setTimeout(() => $('#main input')?.focus(), 50);
+}
+
+function collectionView(col, ci) {
+  col.pieces ||= []; col.paragraphs ||= []; col.tech ||= []; col.gallery ||= [];
+  const cols = content.collections;
+  const title = el('input', { type: 'text', value: col.title, placeholder: 'např. Spiky', oninput: e => { col.title = e.target.value; changed(); renderTabs(); } });
+  const swatches = el('div', { class: 'sw' }, COLORS.map(([bg, fg, name]) => el('button', {
+    type: 'button', title: name, class: col.bg === bg ? 'on' : '', style: `background:${bg};color:${fg}`,
+    onclick: () => { col.bg = bg; col.fg = fg; changed(); draw(); },
+  }, 'Aa')));
+  const layout = el('select', { onchange: e => { col.layout = e.target.value; changed(); } },
+    [['three', '3 kusy vedle sebe'], ['two', '2 kusy vedle sebe (větší fotky)'], ['pair', '1 velký kus + technické info vedle']].map(([v, t]) => el('option', { value: v, selected: col.layout === v }, t)));
+  const go = d => { move(cols, ci, d); tab = ci + d; changed(); draw(); };
+
   return [
+    panel('Kolekce', 'Název se ukazuje velkým písmem a v menu. Pořadí kolekcí na webu měníš šipkami.',
+      el('div', { class: 'row2' }, el('label', { class: 'f' }, el('span', {}, 'Název kolekce'), title), bi('Označení nad názvem', col, 'kicker', { ph: 'Kolekce / Objekt' })),
+      el('div', { class: 'row2' }, el('div', {}, el('span', { class: 'lbl' }, 'Barva pozadí'), swatches), el('label', { class: 'f' }, el('span', {}, 'Rozložení kusů'), layout)),
+      el('div', { class: 'acts2' },
+        el('span', { class: 'grow' }, `${ci + 1}. z ${cols.length} na webu`),
+        el('button', { type: 'button', class: 'btn ghost small', disabled: ci === 0, onclick: () => go(-1) }, '← Dřív'),
+        el('button', { type: 'button', class: 'btn ghost small', disabled: ci === cols.length - 1, onclick: () => go(1) }, 'Později →'),
+        el('button', { type: 'button', class: 'btn danger small', onclick: () => {
+          if (!confirm(`Smazat celou kolekci „${col.title || 'bez názvu'}“ včetně ${col.pieces.length} kusů a všech fotek?`)) return;
+          cols.splice(ci, 1); tab = Math.max(0, ci - 1); if (!cols.length) tab = 'intro'; changed(); draw();
+        } }, 'Smazat kolekci'))),
+    panel('Fotky kolekce', null,
+      el('div', { class: 'covers' },
+        el('div', {}, el('span', { class: 'lbl' }, 'Úvodní fotka přes celou obrazovku (povinná)'), imageField(col, 'cover', { name: col.title || 'kolekce', axis: 'y', wide: true })),
+        el('div', {}, el('span', { class: 'lbl' }, 'Fotka vedle textu (nepovinná)'), imageField(col, 'side', { name: col.title || 'kolekce', removable: true }))),
+      el('div', {}, el('span', { class: 'lbl' }, 'Galerie pod kusy (nepovinná)'),
+        el('div', { class: 'gal' },
+          col.gallery.map((g, gi) => el('div', { class: 'g' },
+            el('img', { src: imgUrl(g), alt: '' }),
+            el('div', { class: 'ga' },
+              el('button', { type: 'button', class: 'btn ghost icon', title: 'Dřív', disabled: gi === 0, onclick: () => { move(col.gallery, gi, -1); changed(); draw(); } }, '←'),
+              el('button', { type: 'button', class: 'btn ghost icon', title: 'Později', disabled: gi === col.gallery.length - 1, onclick: () => { move(col.gallery, gi, 1); changed(); draw(); } }, '→'),
+              el('button', { type: 'button', class: 'btn ghost icon', title: 'Odebrat', onclick: () => { col.gallery.splice(gi, 1); changed(); draw(); } }, '×')))),
+          el('button', { type: 'button', class: 'add g', onclick: () => withPhoto(col.title || 'kolekce', r => col.gallery.push({ ...r, alt: '' })) }, '+ Fotka')))),
     el('section', { class: 'panel' },
-      el('h2', {}, `${col.title} · kusy`),
+      el('h2', {}, `${col.title || 'Kolekce'} · kusy`),
       el('p', { class: 'hint' }, 'Objekty s fotkou, cenou a parametry. Pořadí tady odpovídá pořadí na webu.'),
       el('div', { class: 'pieces' },
         col.pieces.map((p, i) => pieceView(col, p, i)),
-        el('button', { type: 'button', class: 'add', onclick: async () => {
-          const f = await pickImage(); if (!f) return;
-          const b = busy('Zpracovávám fotku…');
-          try {
-            const p = { ...(await processImage(f, col.title)), pos: '50% 50%', alt: '', name: { cs: '', en: '' }, status: 'sale', price: '', specs: [], note: { cs: '', en: '' } };
-            col.pieces.push(p); changed(); draw();
-            setTimeout(() => $('.piece:last-of-type input')?.focus(), 50);
-          } catch (e) { toast('Fotku se nepodařilo načíst: ' + e.message, true); }
-          finally { b.done(); }
-        } }, '+ Přidat nový kus (vybrat fotku)'))),
-    el('section', { class: 'panel stack' },
-      el('h2', {}, 'Texty kolekce'),
+        el('button', { type: 'button', class: 'add', onclick: () => withPhoto(col.title || 'kus', r => {
+          col.pieces.push({ ...r, pos: '50% 50%', alt: '', name: { cs: '', en: '' }, status: 'sale', price: '', specs: [], note: { cs: '', en: '' } });
+          setTimeout(() => [...document.querySelectorAll('.piece')].pop()?.querySelector('.fields input')?.focus(), 50);
+        }) }, '+ Přidat nový kus (vybrat fotku)'))),
+    panel('Texty kolekce', null,
       bi('Podnadpis (ručním písmem)', col, 'subtitle'),
-      el('div', {}, el('span', { class: 'lbl' }, 'Odstavce'),
-        listView(col.paragraphs, (t, i) => bi('', col.paragraphs, i, { area: true }), () => ({ cs: '', en: '' }), '+ Přidat odstavec')),
+      el('div', {}, el('span', { class: 'lbl' }, 'Odstavce (první je zvýrazněný)'), textList(col.paragraphs, '+ Přidat odstavec', { area: true })),
       bi('Ocenění (nepovinné)', col, 'badge')),
-    el('section', { class: 'panel stack' },
-      el('h2', {}, 'Technické informace'),
+    panel('Technické informace', null,
       listView(col.tech, r => el('div', { class: 'stack' }, bi('', r, 'k', { ph: 'Materiál' }), bi('', r, 'v', { ph: 'sklo' })), () => ({ k: { cs: '', en: '' }, v: { cs: '', en: '' } }), '+ Přidat řádek')),
   ];
+}
+
+function introView() {
+  const s = content.site ||= {};
+  const h = s.hero ||= {}, a = s.about ||= {};
+  a.paragraphs ||= []; a.awards ||= [];
+  return [
+    panel('Úvod', 'Úplně nahoře pod jménem.',
+      bi('Podtitulek (ručním písmem)', h, 'script', { ph: 'portfolio' }),
+      bi('Vypisovaný řádek', h, 'tagline', { ph: 'Sklo · Autorský design · …' })),
+    panel('Autorka', null,
+      el('div', {}, el('span', { class: 'lbl' }, 'Odstavce (první je zvýrazněný)'), textList(a.paragraphs, '+ Přidat odstavec', { area: true })),
+      el('div', {}, el('span', { class: 'lbl' }, 'Ocenění (bubliny) · **text** = tučně'), textList(a.awards, '+ Přidat ocenění')),
+      bi('Citát', a, 'quote', { area: true }),
+      bi('Pod citátem', a, 'quoteNote', { ph: 'barva · struktura · povrch' })),
+  ];
+}
+
+function processView() {
+  const p = (content.site ||= {}).process ||= {};
+  p.paragraphs ||= []; p.chips ||= [];
+  return [panel('Ve sklárně', null,
+    el('div', {}, el('span', { class: 'lbl' }, 'Odstavce (první je zvýrazněný)'), textList(p.paragraphs, '+ Přidat odstavec', { area: true })),
+    el('div', {}, el('span', { class: 'lbl' }, 'Techniky (bubliny)'), textList(p.chips, '+ Přidat techniku')))];
 }
 
 function contactView() {
   const c = content.contact;
   const f = (label, key, type, ph) => el('label', { class: 'f' }, el('span', {}, label), el('input', { type, value: c[key] || '', placeholder: ph, oninput: e => { c[key] = e.target.value; changed(); } }));
-  return el('section', { class: 'panel stack' },
-    el('h2', {}, 'Kontakt'),
-    el('p', { class: 'hint' }, 'Zobrazuje se dole na webu.'),
+  return panel('Kontakt', 'Zobrazuje se dole na webu.',
+    bi('Nad nadpisem (ručním písmem)', c, 'script'),
+    bi('Nadpis', c, 'heading', { ph: 'Ozvěte se mi' }),
+    bi('Text', c, 'lead', { area: true }),
     f('E-mail', 'email', 'email', 'info@kamilavil.com'),
     f('Telefon', 'phone', 'tel', '+420 739 247 105'),
     f('Instagram (bez @)', 'instagram', 'text', 'kamila_vil'));
@@ -436,11 +545,19 @@ function contactView() {
 
 /* ---------------- preview & publish ---------------- */
 function validate() {
-  for (const col of content.collections) for (const p of col.pieces) {
-    if (!p.img) throw new Error(`${col.title}: jeden kus nemá fotku`);
-    if (!p.name?.cs?.trim()) throw new Error(`${col.title}: jeden kus nemá název`);
-    if (p.status === 'sale' && !p.price?.trim()) throw new Error(`${col.title} / ${p.name.cs}: chybí cena (nebo zvol jiný stav)`);
-    checkPiece(p);
+  const cols = content.collections;
+  for (const col of cols) {
+    const t = col.title?.trim() || 'Nová kolekce';
+    if (!col.title?.trim()) throw new Error('Kolekce nemá název');
+    if (!col.cover?.img) throw new Error(`${t}: chybí úvodní fotka`);
+    if (!col.id) col.id = collectionId(col.title, cols.map(c => c.id));
+    for (const p of col.pieces) {
+      if (!p.img) throw new Error(`${t}: jeden kus nemá fotku`);
+      if (!p.name?.cs?.trim()) throw new Error(`${t}: jeden kus nemá název`);
+      if (p.status === 'sale' && !p.price?.trim()) throw new Error(`${t} / ${p.name.cs}: chybí cena (nebo zvol jiný stav)`);
+      checkPiece(p);
+    }
+    checkCollection(col);
   }
 }
 function buildHtml() { validate(); return render(template, content); }
