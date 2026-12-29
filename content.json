@@ -1,5 +1,199 @@
 {
-  "collections": [
+  "contact": {
+    "email": "info@kamilavil.com",
+    "phone": "+420 739 247 105",
+    "instagram": "kamilavil_",
+    "script": {
+      "cs": "děkuji za Váš zájem",
+      "en": "thank you for your interest"
+    },
+    "heading": {
+      "cs": "Ozvěte se mi",
+      "en": "Get in touch"
+    },
+    "lead": {
+      "cs": "Pokud vás některý z objektů zaujal nebo byste se chtěli dozvědět více, neváhejte mě kontaktovat. Budu se těšit!",
+      "en": "If any of the objects caught your eye or you would like to know more, don't hesitate to get in touch. I look forward to hearing from you!"
+    }
+  },
+  "site": {
+    "hero": {
+      "script": {
+        "cs": "portfolio",
+        "en": "portfolio"
+      },
+      "tagline": {
+        "cs": "Sklo · Autorský design · Materiálové experimenty",
+        "en": "Glass · Author design · Material experiments"
+      },
+      "blobs": [
+        {
+          "img": "img/lici",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQAwCdASoNABQAPu1iqU2ppaQiMAgBMB2JYwAAW8O7Q323EutoAP70JdZP/+aAMwbCuUgn4/pzlUCE6ttbC+nZvetICJDn8jsN4Ol8pPJ7F00+ICs5laAxI5twAA=="
+        },
+        {
+          "img": "img/spiky-cervena",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASoOABQAPu1kqk4ppaQiMAgBMB2JbACdMoR3GQAu2YBivhxG93ckyIAA/qJVPceCcnl9gv+QtOhJatXkI1odh5vvk9eO76Y4Tv4+7WDw7/0YB2+kvRUDeGxCOoWmZY4VQubqS7xvQ1yKQ9KAwBmpfOPqpJGULd8dn/j/rPdBiCkAyfRvNfsp5gAA"
+        },
+        {
+          "img": "img/mini-1",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoUABAAPu1iqU2ppaOiMAgBMB2JaAC/OCHf4/Nl0cHmgAD+82v52cqvtuRs5s1CYPJxB+10BcexO+oQvCAr2eWoQV4/xF9W02m2gAAA"
+        },
+        {
+          "img": "img/cut-trio",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAwCdASoUAA0APu1kqU2ppaOiMAgBMB2JZwAAW+pnDi0UkfZDAAAA/u/EXONFKAWcIeKUaXqS9Z8LI/Oq7zKBDAA="
+        }
+      ]
+    },
+    "about": {
+      "paragraphs": [
+        {
+          "cs": "Sklářská výtvarnice a designérka, která ve své tvorbě propojuje intuitivní přístup k materiálu s technologickým experimentováním.",
+          "en": "A glass artist and designer who combines an intuitive approach to material with technological experimentation."
+        },
+        {
+          "cs": "Zajímá ji hledání nových možností práce se sklem a překračování jeho zažitých podob. Významnou roli v její tvorbě hraje barva, struktura a povrch, jejichž prostřednictvím vytváří výrazné objekty inspirované každodenním okolím a osobními zkušenostmi.",
+          "en": "She is drawn to new ways of working with glass and to pushing past its familiar forms. Colour, texture and surface play a key role in her work – through them she creates bold objects inspired by everyday surroundings and personal experience."
+        },
+        {
+          "cs": "Absolvovala Ateliér kovu a šperku na Sutnarce v Plzni a v současnosti studuje v Ateliéru skla na UMPRUM v Praze.",
+          "en": "She graduated from the Metal and Jewellery Studio at the Ladislav Sutnar Faculty in Pilsen and is currently studying at the Glass Studio of UMPRUM in Prague."
+        }
+      ],
+      "awards": [
+        {
+          "cs": "The Venice Glass Week",
+          "en": ""
+        },
+        {
+          "cs": "Stanislav Libenský Award",
+          "en": ""
+        },
+        {
+          "cs": "Talente Mnichov",
+          "en": "Talente Munich"
+        },
+        {
+          "cs": "**3.** místo · Diploma Selection, Designblok 2025",
+          "en": "**3.** place · Diploma Selection, Designblok 2025"
+        },
+        {
+          "cs": "Outstanding design · Národní cena za studentský design",
+          "en": "Outstanding design · National Student Design Award"
+        }
+      ],
+      "quote": {
+        "cs": "Vytváří objekty, které vybízejí k zastavení, objevování a doteku.",
+        "en": "She creates objects that invite you to pause, explore and touch."
+      },
+      "quoteNote": {
+        "cs": "barva · struktura · povrch",
+        "en": "colour · texture · surface"
+      },
+      "portrait": {
+        "img": "img/portrait",
+        "ext": "webp",
+        "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoNABQAPu1iqU2ppaQiMAgBMB2JQBOgBHq6hCkVAGvpzpiGkgD+P7w7c8eN3SJ0/EUfxbtkiPhMqELv6JVW3ImMsi2M49OjDWalOkv77nyjI1BPQt8fhV1oKz+j8xy+C7zPey/DEVtq/bHGVmBj6mBORmAAAA==",
+        "alt": "Kamila Vil ve svém ateliéru"
+      }
+    },
+    "process": {
+      "paragraphs": [
+        {
+          "cs": "Ke každému materiálu přistupuje, jako by se s ním setkávala poprvé – bez předem daných očekávání, vedená zvědavostí.",
+          "en": "She approaches every material as if meeting it for the first time – without preconceptions, guided by curiosity."
+        },
+        {
+          "cs": "Barva pro ni není jen estetický prvek, ale prostředek k vyjádření energie, emocí a radosti. Inspiraci čerpá z každodenního života, vlastních pocitů a současného dění.",
+          "en": "For her, colour is not just an aesthetic element but a way to express energy, emotion and joy. She draws inspiration from everyday life, her own feelings and current events."
+        }
+      ],
+      "chips": [
+        {
+          "cs": "foukané sklo",
+          "en": "blown glass"
+        },
+        {
+          "cs": "airbrush",
+          "en": ""
+        },
+        {
+          "cs": "vysoký smalt",
+          "en": "high enamel"
+        },
+        {
+          "cs": "tavená plastika",
+          "en": "kiln casting"
+        },
+        {
+          "cs": "broušení",
+          "en": "cutting"
+        },
+        {
+          "cs": "autorská malba",
+          "en": "own painting technique"
+        }
+      ],
+      "photos": [
+        {
+          "img": "img/workshop",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwAwCdASoPABQAPu1iqU2ppaOiMAgBMB2JYgC7ABKy6/tKRDgmuAD12jtKIFDqIf0PYOT8wAXJWNJrtLy/dV1gbLI+5DzjxIdGmUfmtFBL8tmHohqn2HP2fpPasTtMykEZb/1+9E0+lBPQvnJT+7OjZ7olOM78qTbRn0lXQ2DKz6ZNQAA=",
+          "alt": "Sklářská dílna u pece",
+          "cap": "Ve sklárně"
+        },
+        {
+          "img": "img/kamila-mask",
+          "ext": "webp",
+          "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACwBACdASoPABQAPu1iqU2ppaOiMAgBMB2JYgCdMoFWAE6AGRATtyqyqVjRQRqAAP6Y+NwRDHYPo9pjBXkWA7dw5dqp8LspPbQcSQPHpQqpA2SAnKPPclRGbsEuKuyWFuADqT8F29Fp+XxRkXvo9XKfJxUjvR9peJadeh8a8YrIbVSQngfMS4nYvv7ghiuIeZQ+WqUV4AA=",
+          "alt": "Kamila Vil v respirátoru u pece",
+          "cap": "Kamila Vil"
+        }
+      ]
+    },
+    "cv": [
+      {
+        "title": {
+          "cs": "Vzdělání",
+          "en": "Education"
+        },
+        "items": [
+          {
+            "year": "",
+            "text": {
+              "cs": "Vysoká škola uměleckoprůmyslová v Praze (UMPRUM), Ateliér skla",
+              "en": "Academy of Arts, Architecture and Design in Prague (UMPRUM), Glass Studio"
+            }
+          },
+          {
+            "year": "",
+            "text": {
+              "cs": "Fakulta designu a umění Ladislava Sutnara, Plzeň, Ateliér kovu a šperku",
+              "en": "Ladislav Sutnar Faculty of Design and Art, Pilsen, Metal and Jewellery Studio"
+            }
+          }
+        ]
+      }
+    ],
+    "press": {
+      "drive": "",
+      "paragraphs": [
+        {
+          "cs": "Tiskové zprávy, fotografie ve vysokém rozlišení a další materiály ke stažení na jednom místě.",
+          "en": "Press releases, high-resolution photos and other materials to download in one place."
+        },
+        {
+          "cs": "Pro rozhovory, zápůjčky na výstavy nebo další informace mě neváhejte kontaktovat.",
+          "en": "For interviews, exhibition loans or more information, feel free to get in touch."
+        }
+      ]
+    }
+  },
+  "works": [
     {
       "id": "forbidden-fruits",
       "title": "Forbidden Fruits",
@@ -272,7 +466,18 @@
             "en": "Every vase is one of a kind, with a certificate of authenticity signed by the artist."
           }
         }
-      ]
+      ],
+      "category": "design",
+      "year": "",
+      "featured": true,
+      "place": {
+        "cs": "",
+        "en": ""
+      },
+      "date": {
+        "cs": "",
+        "en": ""
+      }
     },
     {
       "id": "spiky",
@@ -468,7 +673,18 @@
             "en": "Comes with a certificate of authenticity signed by the artist."
           }
         }
-      ]
+      ],
+      "category": "design",
+      "year": "",
+      "featured": true,
+      "place": {
+        "cs": "",
+        "en": ""
+      },
+      "date": {
+        "cs": "",
+        "en": ""
+      }
     },
     {
       "id": "marshmallow",
@@ -636,7 +852,18 @@
             "en": "Comes with a certificate of authenticity signed by the artist."
           }
         }
-      ]
+      ],
+      "category": "design",
+      "year": "",
+      "featured": true,
+      "place": {
+        "cs": "",
+        "en": ""
+      },
+      "date": {
+        "cs": "",
+        "en": ""
+      }
     },
     {
       "id": "cut",
@@ -766,120 +993,18 @@
             "en": "Only three pieces made, each with a certificate of authenticity signed by the artist."
           }
         }
-      ]
-    }
-  ],
-  "contact": {
-    "email": "info@kamilavil.com",
-    "phone": "+420 739 247 105",
-    "instagram": "kamilavil_",
-    "script": {
-      "cs": "děkuji za Váš zájem",
-      "en": "thank you for your interest"
-    },
-    "heading": {
-      "cs": "Ozvěte se mi",
-      "en": "Get in touch"
-    },
-    "lead": {
-      "cs": "Pokud vás některý z objektů zaujal nebo byste se chtěli dozvědět více, neváhejte mě kontaktovat. Budu se těšit!",
-      "en": "If any of the objects caught your eye or you would like to know more, don't hesitate to get in touch. I look forward to hearing from you!"
-    }
-  },
-  "site": {
-    "hero": {
-      "script": {
-        "cs": "portfolio",
-        "en": "portfolio"
+      ],
+      "category": "fine-art",
+      "year": "",
+      "featured": true,
+      "place": {
+        "cs": "",
+        "en": ""
       },
-      "tagline": {
-        "cs": "Sklo · Autorský design · Materiálové experimenty",
-        "en": "Glass · Author design · Material experiments"
+      "date": {
+        "cs": "",
+        "en": ""
       }
-    },
-    "about": {
-      "paragraphs": [
-        {
-          "cs": "Sklářská výtvarnice a designérka, která ve své tvorbě propojuje intuitivní přístup k materiálu s technologickým experimentováním.",
-          "en": "A glass artist and designer who combines an intuitive approach to material with technological experimentation."
-        },
-        {
-          "cs": "Zajímá ji hledání nových možností práce se sklem a překračování jeho zažitých podob. Významnou roli v její tvorbě hraje barva, struktura a povrch, jejichž prostřednictvím vytváří výrazné objekty inspirované každodenním okolím a osobními zkušenostmi.",
-          "en": "She is drawn to new ways of working with glass and to pushing past its familiar forms. Colour, texture and surface play a key role in her work – through them she creates bold objects inspired by everyday surroundings and personal experience."
-        },
-        {
-          "cs": "Absolvovala Ateliér kovu a šperku na Sutnarce v Plzni a v současnosti studuje v Ateliéru skla na UMPRUM v Praze.",
-          "en": "She graduated from the Metal and Jewellery Studio at the Ladislav Sutnar Faculty in Pilsen and is currently studying at the Glass Studio of UMPRUM in Prague."
-        }
-      ],
-      "awards": [
-        {
-          "cs": "The Venice Glass Week",
-          "en": ""
-        },
-        {
-          "cs": "Stanislav Libenský Award",
-          "en": ""
-        },
-        {
-          "cs": "Talente Mnichov",
-          "en": "Talente Munich"
-        },
-        {
-          "cs": "**3.** místo · Diploma Selection, Designblok 2025",
-          "en": "**3.** place · Diploma Selection, Designblok 2025"
-        },
-        {
-          "cs": "Outstanding design · Národní cena za studentský design",
-          "en": "Outstanding design · National Student Design Award"
-        }
-      ],
-      "quote": {
-        "cs": "Vytváří objekty, které vybízejí k zastavení, objevování a doteku.",
-        "en": "She creates objects that invite you to pause, explore and touch."
-      },
-      "quoteNote": {
-        "cs": "barva · struktura · povrch",
-        "en": "colour · texture · surface"
-      }
-    },
-    "process": {
-      "paragraphs": [
-        {
-          "cs": "Ke každému materiálu přistupuje, jako by se s ním setkávala poprvé – bez předem daných očekávání, vedená zvědavostí.",
-          "en": "She approaches every material as if meeting it for the first time – without preconceptions, guided by curiosity."
-        },
-        {
-          "cs": "Barva pro ni není jen estetický prvek, ale prostředek k vyjádření energie, emocí a radosti. Inspiraci čerpá z každodenního života, vlastních pocitů a současného dění.",
-          "en": "For her, colour is not just an aesthetic element but a way to express energy, emotion and joy. She draws inspiration from everyday life, her own feelings and current events."
-        }
-      ],
-      "chips": [
-        {
-          "cs": "foukané sklo",
-          "en": "blown glass"
-        },
-        {
-          "cs": "airbrush",
-          "en": ""
-        },
-        {
-          "cs": "vysoký smalt",
-          "en": "high enamel"
-        },
-        {
-          "cs": "tavená plastika",
-          "en": "kiln casting"
-        },
-        {
-          "cs": "broušení",
-          "en": "cutting"
-        },
-        {
-          "cs": "autorská malba",
-          "en": "own painting technique"
-        }
-      ]
     }
-  }
+  ]
 }
