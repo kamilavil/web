@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>https://kamilavil.com/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://kamilavil.com/og-image.jpg</image:loc></image:image>
-    <image:image><image:loc>https://kamilavil.com/img/ff-hero-1440.webp</image:loc></image:image>
-    <image:image><image:loc>https://kamilavil.com/img/spiky-hero-1440.webp</image:loc></image:image>
-    <image:image><image:loc>https://kamilavil.com/img/marsh-1-1440.webp</image:loc></image:image>
-    <image:image><image:loc>https://kamilavil.com/img/cut-hero-1440.webp</image:loc></image:image>
-    <image:image><image:loc>https://kamilavil.com/img/portrait-1440.webp</image:loc></image:image>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://kamilavil.com/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://kamilavil.com/prace/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://kamilavil.com/prace/forbidden-fruits/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://kamilavil.com/prace/spiky/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://kamilavil.com/prace/marshmallow/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://kamilavil.com/prace/cut/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://kamilavil.com/o-mne/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://kamilavil.com/press/</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>
