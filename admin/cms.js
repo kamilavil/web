@@ -202,7 +202,6 @@ function page(content, { url, title, description, current, body, home = false, p
     ``,
     `<footer>`,
     `  <span>© ${new Date().getFullYear()} Kamila Vil · ${T('Sklo · Autorský design · Materiálové experimenty', 'Glass · Author design · Material experiments')}</span>`,
-    `  <a href="https://weissar.dev">web: weissar.dev</a>`,
     `</footer>`,
     ``,
     `<div class="lb" role="dialog" aria-modal="true" aria-label="Galerie">`,
