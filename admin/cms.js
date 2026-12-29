@@ -647,8 +647,8 @@ function pressPage(content) {
     `  <div class="wrap press-grid">`,
     `    <div>`,
     drive
-      ? `      <a class="drive rv" href="${esc(drive)}" target="_blank" rel="noopener"><span class="ic">${FOLDER_SVG}</span><span><strong>${T('Press kit ke stažení', 'Download the press kit')}</strong><span>${T('Tiskové zprávy a fotografie · Google Disk', 'Press releases and photos · Google Drive')}</span></span></a>`
-      : `      <div class="drive off rv"><span class="ic">${FOLDER_SVG}</span><span><strong>${T('Press kit připravujeme', 'Press kit coming soon')}</strong><span>${T('Mezitím mi napište, materiály ráda pošlu.', 'In the meantime write to me, I am happy to send materials.')}</span></span></div>`,
+      ? `      <a class="drive rv" href="${esc(drive)}" target="_blank" rel="noopener"><span class="ic">${FOLDER_SVG}</span><span class="tx"><strong>${T('Press kit ke stažení', 'Download the press kit')}</strong><span class="sub">${T('Tiskové zprávy a fotografie · Google Disk', 'Press releases and photos · Google Drive')}</span></span><span class="arr">${ARROW}</span></a>`
+      : `      <div class="drive off rv"><span class="ic">${FOLDER_SVG}</span><span class="tx"><strong>${T('Press kit připravujeme', 'Press kit coming soon')}</strong><span class="sub">${T('Mezitím mi napište, materiály ráda pošlu.', 'In the meantime write to me, I am happy to send materials.')}</span></span></div>`,
     ...indent(paras(ps.slice(1), i => .08 + i * .06, { lead: false }), 6),
     `      <div class="press-contact rv">`,
     EMAIL_RE.test(email) && `        <a class="more solid" href="mailto:${esc(email)}">${MAIL_SVG}${esc(email)}</a>`,
