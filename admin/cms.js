@@ -263,11 +263,11 @@ function exhItem(w, i) {
     `<li class="rv"${delay(Math.min(i, 4) * .05)}>`,
     `  <a href="${workUrl(w)}">`,
     `    <span class="when">${has(w.date) ? bi(w.date) : esc(str(w.year))}</span>`,
-    `    <span>`,
+    `    <div>`,
     `      <h3>${esc(w.title)}</h3>`,
     has(w.place) && `      <span class="where">${bi(w.place)}</span>`,
     has(w.kicker) && `      <span class="kind">${bi(w.kicker)}</span>`,
-    `    </span>`,
+    `    </div>`,
     `    <span class="th">${img(w.cover, '150px', str(w.cover.alt) || w.title, { small: true })}</span>`,
     `  </a>`,
     `</li>`,
@@ -276,6 +276,7 @@ function exhItem(w, i) {
 
 function aboutPhoto(a, sizes) {
   const p = a.portrait;
+  if (p) checkImage(p, 'portrét');
   return [
     `<div class="photo">`,
     p && `  <div class="rv-img">${img(p, sizes, str(p.alt) || 'Kamila Vil')}</div>`,
@@ -489,7 +490,7 @@ function workPage(content, w, next) {
   const kicker = has(w.kicker) ? bi(w.kicker) : '';
 
   const body = [
-    `<!-- ================= ${esc(w.title.toUpperCase())} ================= -->`,
+    `<!-- ================= ${esc(w.title.toUpperCase()).replace(/-{2,}/g, '-')} ================= -->`,
     `<section class="chapter" id="${w.id}" data-bg="${w.bg}" data-fg="${w.fg}">`,
     `  <div class="cover">`,
     `    <div class="bgimg" data-parallax>${img(w.cover, '100vw', str(w.cover.alt) || w.title, { eager: true })}</div>`,
